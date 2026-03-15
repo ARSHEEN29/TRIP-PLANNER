@@ -1,0 +1,312 @@
+You are a senior full-stack engineer and AI architect.
+Build a complete production-ready **AI Trip Planner Web Application** that acts as a local travel guide for tourists.
+
+PROJECT GOAL
+Create a website where users enter a destination, trip dates, budget, and interests, and the system automatically generates a detailed itinerary including places to visit, best visiting times, transportation options, and nearby recommendations.
+
+The system should support **both domestic and international trips** and provide a **day-by-day travel plan with exact timings**.
+
+---
+
+CORE FEATURES
+
+1. Trip Planning
+   Users enter:
+
+* Destination city or country
+* Start date
+* End date
+* Budget range
+* Interests (nature, food, culture, nightlife, shopping, adventure)
+* Travel type (solo, couple, family, friends)
+
+The system generates:
+
+* Day-by-day itinerary
+* Time slots for each activity
+* Recommended visiting hours
+* Travel time between places
+
+Example Output:
+
+Day 1
+9:00 AM – Visit Eiffel Tower
+11:00 AM – Walk along Seine River
+1:00 PM – Lunch near Louvre
+3:00 PM – Louvre Museum
+7:00 PM – Seine River Cruise
+
+---
+
+2. Smart Itinerary Generator
+   Implement an AI itinerary engine that:
+
+* fetches tourist attractions
+* ranks them by popularity, rating, and distance
+* clusters nearby locations
+* distributes them across trip days
+* optimizes travel time
+
+Algorithm steps:
+
+1. Fetch attractions using APIs
+2. Filter by user interests
+3. Rank by rating and popularity
+4. Cluster geographically
+5. Assign clusters to days
+6. Generate time-based schedule
+
+---
+
+3. Transportation Suggestions
+   For each location transition show:
+
+* distance
+* travel time
+* transport options
+
+Examples:
+
+* taxi
+* metro
+* local bus numbers
+* walking
+* train
+
+Display:
+Option 1: Metro Line 1 – 18 minutes
+Option 2: Bus 72 – 25 minutes
+Option 3: Taxi – 12 minutes
+
+---
+
+4. Local Guide Information
+   For each attraction provide:
+
+* description
+* best visiting time
+* estimated visit duration
+* ticket price
+* nearby restaurants
+* nearby attractions
+* safety tips
+
+---
+
+5. Interactive Map
+   Include an interactive map showing:
+
+* trip route
+* attraction markers
+* nearby services
+
+---
+
+TECH STACK
+
+Frontend
+Use React with the following:
+
+* React Router
+* Tailwind CSS
+* Map integration
+* responsive design
+
+Frontend Pages:
+
+* Homepage
+* Trip Planner Form
+* Generated Itinerary
+* Map View
+* Saved Trips
+* User Profile
+
+---
+
+Backend
+
+Use Python FastAPI.
+
+Backend responsibilities:
+
+* itinerary generation
+* API aggregation
+* trip optimization
+* authentication
+* saving user trips
+
+Backend modules:
+
+/app
+main.py
+routes/
+services/
+itinerary_engine/
+transport_engine/
+recommendation_engine/
+
+---
+
+DATABASE
+
+Use PostgreSQL.
+
+Tables:
+
+users
+id
+name
+email
+password
+
+trips
+id
+user_id
+destination
+start_date
+end_date
+
+itinerary
+id
+trip_id
+day
+time
+activity
+location
+transport_mode
+
+places
+id
+name
+rating
+latitude
+longitude
+category
+
+---
+
+EXTERNAL APIs
+
+Integrate the following APIs:
+
+Google Maps API
+
+* directions
+* distance matrix
+* maps visualization
+
+OpenTripMap
+
+* tourist attractions
+* landmarks
+* museums
+
+OpenWeatherMap
+
+* weather forecast
+* best visiting time
+
+Rome2Rio API
+
+* transportation routes
+
+---
+
+ITINERARY ENGINE
+
+Implement a service that:
+
+Input:
+destination
+trip duration
+interests
+
+Output:
+structured itinerary JSON
+
+Example JSON:
+
+{
+"day":1,
+"activities":[
+{
+"time":"09:00",
+"place":"Eiffel Tower",
+"duration":"2 hours",
+"transport":"Metro Line 6"
+}
+]
+}
+
+---
+
+MAP FEATURES
+
+Use Google Maps to show:
+
+* route between attractions
+* markers for each location
+* travel time overlay
+
+---
+
+ADVANCED FEATURES
+
+Include architecture support for:
+
+AI travel assistant chatbot
+Budget estimation
+Hotel recommendations
+Weather alerts
+Crowd prediction
+Offline itinerary download
+
+---
+
+AUTHENTICATION
+
+Implement:
+
+* signup
+* login
+* JWT authentication
+* saved trips
+
+---
+
+FOLDER STRUCTURE
+
+trip-planner/
+frontend/
+src/
+components/
+pages/
+services/
+
+backend/
+app/
+routes/
+services/
+models/
+
+database/
+schema.sql
+
+---
+
+OUTPUT REQUIREMENTS
+
+Generate:
+
+1. full project architecture
+2. backend FastAPI code
+3. frontend React code
+4. database schema
+5. API integration logic
+6. itinerary generation algorithm
+7. instructions to run the project
+8. Docker setup for deployment
+
+---
+
+The code must be modular, scalable, and production ready.
